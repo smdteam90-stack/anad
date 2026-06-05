@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.log
+*.rp
+*.json
+rubika_session.*
+history.json
+active_license.json
+progress.json
+rubika_contacts.json
+banner.json
+licenses.json
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/gradle/wrapper/gradle-wrapper.jar

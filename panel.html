@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ربات روبیکا</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#4f8ef7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ربات روبیکا">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
+:root{--bg:#080b14;--surface:#0d1120;--surface2:#131829;--border:#1e2640;--accent:#4f8ef7;--accent2:#7c5cfc;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--text:#e2e8f0;--text2:#7889a8;--text3:#4a5568;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 22px;width:100%;max-width:400px;}
+.logo-wrap{text-align:center;margin-bottom:24px;}
+.logo-icon{width:68px;height:68px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 10px;}
+.logo-title{font-size:20px;font-weight:800;}
+.logo-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.form-group{margin-bottom:12px;}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;}
+.form-input{width:100%;padding:11px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--accent);}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;}
+.btn:last-child{margin-bottom:0;}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;}
+.btn-green{background:linear-gradient(135deg,#16a34a,#22c55e);color:white;}
+.btn-red{background:linear-gradient(135deg,#dc2626,#ef4444);color:white;}
+.btn-reset{background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+.btn-danger{background:#2a1a1a;color:var(--red);border:1px solid #4a2a2a;}
+.btn-sm{width:auto;padding:8px 16px;font-size:13px;margin-bottom:0;}
+.btn:hover{opacity:0.9;transform:translateY(-1px);}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
+.divider-text{text-align:center;font-size:11px;color:var(--text3);margin:12px 0;position:relative;}
+.divider-text::before,.divider-text::after{content:"";position:absolute;top:50%;width:42%;height:1px;background:var(--border);}
+.divider-text::before{right:0;}.divider-text::after{left:0;}
+.header{background:linear-gradient(135deg,#0d1120,#131829);border-bottom:1px solid var(--border);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon-sm{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo-text{font-size:14px;font-weight:700;}
+.logo-phone{font-size:10px;color:var(--text2);}
+.status-badge{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;}
+.status-badge.running{background:#1a2a1a;color:var(--green);border:1px solid #2a4a2a;}
+.status-badge.stopped{background:#2a1a1a;color:var(--red);border:1px solid #4a2a2a;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.status-badge.running .status-dot{animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.tabs{display:flex;gap:4px;padding:10px 12px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:7px 13px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text2);background:transparent;border:none;font-family:"Vazirmatn",Tahoma,sans-serif;transition:all 0.2s;}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;}
+.tab:hover:not(.active){background:var(--surface2);color:var(--text);}
+.content{padding:14px;max-width:600px;margin:0 auto;padding-bottom:30px;}
+.page{display:none;}.page.active{display:block;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;}
+.card-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.stat-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px;text-align:center;}
+.stat-value{font-size:24px;font-weight:800;line-height:1;margin-bottom:3px;}
+.stat-label{font-size:11px;color:var(--text2);}
+.stat-box.blue .stat-value{color:var(--accent);}
+.stat-box.green .stat-value{color:var(--green);}
+.stat-box.red .stat-value{color:var(--red);}
+.stat-box.yellow .stat-value{color:var(--yellow);}
+.progress-wrap{background:var(--surface2);border-radius:8px;height:7px;overflow:hidden;margin:10px 0;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px;transition:width 0.5s ease;}
+.progress-text{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:3px;}
+.log-box{background:#050810;border:1px solid var(--border);border-radius:12px;padding:12px;height:200px;overflow-y:auto;font-family:"Vazirmatn",Tahoma,sans-serif;font-size:12px;}
+.log-entry{padding:3px 0;border-bottom:1px solid #0d1120;}
+.log-entry.s{color:var(--green);}
+.log-entry.e{color:var(--red);}
+.log-entry.i{color:var(--accent);}
+.log-entry.w{color:var(--yellow);}
+.log-entry.n{color:var(--text2);}
+.slider-wrap{padding:8px 0;}
+.slider{width:100%;-webkit-appearance:none;height:6px;border-radius:6px;outline:none;cursor:pointer;}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.4);cursor:pointer;}
+.slider-val-wrap{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;}
+.slider-val{font-size:32px;font-weight:800;min-width:70px;text-align:center;transition:color 0.3s;}
+.slider-val.g{color:var(--green);}
+.slider-val.y{color:var(--yellow);}
+.slider-val.r{color:var(--red);}
+.slider-btn{width:44px;height:44px;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text);font-size:22px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1;}
+.slider-btn:hover{background:var(--border);}
+.slider-btn:active{transform:scale(0.95);}
+.risk-wrap{text-align:center;margin-top:8px;}
+.risk-label{font-size:12px;font-weight:600;padding:5px 16px;border-radius:20px;display:inline-block;}
+.risk-label.g{background:#1a2a1a;color:var(--green);}
+.risk-label.y{background:#2a2010;color:var(--yellow);}
+.risk-label.r{background:#2a1010;color:var(--red);}
+.risk-hint{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:8px;}
+.search-inp{width:100%;padding:10px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:13px;outline:none;margin-bottom:10px;}
+.search-inp:focus{border-color:var(--accent);}
+.contact-list{max-height:320px;overflow-y:auto;}
+.ci{display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:5px;border-radius:10px;background:var(--surface2);border:1.5px solid transparent;cursor:pointer;transition:all 0.15s;}
+.ci.blocked{background:#2a1a1a;border-color:var(--red);}
+.ci.selected{background:#0d1a30;border-color:var(--accent);}
+.cchk{width:20px;height:20px;border-radius:6px;border:2px solid var(--text3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;}
+.ci.blocked .cchk{background:var(--red);border-color:var(--red);}
+.ci.selected .cchk{background:var(--accent);border-color:var(--accent);}
+.cchk svg{width:12px;height:12px;opacity:0;}
+.ci.blocked .cchk svg,.ci.selected .cchk svg{opacity:1;}
+.cn{font-size:13px;font-weight:600;color:var(--text);}
+.cp{font-size:11px;color:var(--text2);direction:ltr;}
+.msg-item{background:var(--surface2);border:1.5px solid var(--border);border-radius:12px;padding:11px;margin-bottom:8px;cursor:pointer;transition:all 0.2s;}
+.msg-item.active{border-color:var(--accent);background:#0d1a30;}
+.msg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.msg-title{font-size:13px;font-weight:600;}
+.msg-prev{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.badge-on{font-size:10px;padding:2px 8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border-radius:10px;font-weight:600;}
+.upload-zone{border:2px dashed var(--border);border-radius:12px;padding:22px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.upload-zone:hover{border-color:var(--accent);background:#0d1a30;}
+.banner-preview{width:100%;border-radius:10px;margin-top:10px;max-height:180px;object-fit:cover;display:none;}
+.fmt-bar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.fmt-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text2);font-size:12px;cursor:pointer;font-family:"Vazirmatn",Tahoma,sans-serif;}
+.fmt-btn:hover{background:var(--border);color:var(--text);}
+.hist-item{display:flex;align-items:center;justify-content:space-between;padding:11px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;}
+.hist-date{font-size:12px;color:var(--text2);}
+.hist-sent{font-size:17px;font-weight:700;color:var(--green);}
+.hist-det{font-size:11px;color:var(--text3);}
+.btn-row{display:flex;gap:8px;}
+.divider{height:1px;background:var(--border);margin:12px 0;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+textarea.form-input{min-height:90px;resize:vertical;line-height:1.6;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--surface2);color:var(--text);padding:11px 22px;border-radius:12px;font-size:13px;font-weight:600;transition:transform 0.3s ease;z-index:999;border:1px solid var(--border);white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.success{border-color:var(--green);color:var(--green);}
+.toast.error{border-color:var(--red);color:var(--red);}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.tab-contacts{display:flex;gap:6px;margin-bottom:12px;}
+.tab-c{flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text2);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-align:center;transition:all 0.2s;}
+.tab-c.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border-color:transparent;}
+</style>
+</head>
+<body>
+
+<!-- لایسنس -->
+<div id="scrLicense" class="screen">
+  <div class="card">
+    <div class="logo-wrap">
+      <div class="logo-icon">🤖</div>
+      <div class="logo-title">ربات روبیکا</div>
+      <div class="logo-sub">کد لایسنس خود را وارد کنید</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">کد لایسنس</label>
+      <input type="text" class="form-input" id="licInput" placeholder="RBT-XXXX-XXXX" style="direction:ltr;text-align:center;font-size:16px;letter-spacing:2px;text-transform:uppercase" onkeydown="if(event.key==='Enter')submitLicense()">
+    </div>
+    <button class="btn btn-accent" onclick="submitLicense()">✅ فعال‌سازی</button>
+    <div class="divider-text">یا</div>
+    <button class="btn btn-reset" onclick="skipLicense()">✅ قبلاً وارد شدم</button>
+    <div style="margin-top:14px;text-align:center;font-size:11px;color:var(--text3)">برای دریافت لایسنس با پشتیبانی تماس بگیرید</div>
+  </div>
+</div>
+
+<!-- ورود روبیکا -->
+<div id="scrRubika" class="screen" style="display:none">
+  <div class="card">
+    <div class="logo-wrap">
+      <div class="logo-icon">📱</div>
+      <div class="logo-title">اتصال روبیکا</div>
+      <div class="logo-sub">شماره موبایل خود را وارد کنید</div>
+    </div>
+
+    <div id="stepPhone">
+      <div class="form-group">
+        <label class="form-label">شماره موبایل</label>
+        <input type="tel" class="form-input" id="phoneInput" placeholder="09121234567" style="direction:ltr;text-align:left" onkeydown="if(event.key==='Enter')sendCode()">
+      </div>
+      <button class="btn btn-accent" onclick="sendCode()">📱 دریافت کد تأیید</button>
+      <div class="divider-text">یا</div>
+      <button class="btn btn-reset" onclick="skipRubika()">✅ قبلاً وارد شدم</button>
+    </div>
+
+    <div id="stepCode" style="display:none">
+      <div class="form-group">
+        <label class="form-label">کد تأیید روبیکا</label>
+        <input type="text" class="form-input" id="codeInput" placeholder="12345" style="direction:ltr;text-align:center;font-size:22px;letter-spacing:6px" onkeydown="if(event.key==='Enter')verifyCode()">
+      </div>
+      <button class="btn btn-accent" onclick="verifyCode()">✅ تأیید کد</button>
+      <button class="btn btn-reset" onclick="backPhone()">↩ تغییر شماره</button>
+    </div>
+
+    <div id="stepTwoPass" style="display:none">
+      <div class="form-group">
+        <label class="form-label">رمز دو مرحله‌ای روبیکا</label>
+        <input type="password" class="form-input" id="twoPassInput" placeholder="رمز دو مرحله‌ای" onkeydown="if(event.key==='Enter')verifyTwoPass()">
+      </div>
+      <button class="btn btn-accent" onclick="verifyTwoPass()">✅ تأیید رمز</button>
+    </div>
+
+    <div id="stepLoading" style="display:none;text-align:center;padding:20px;color:var(--text2)">⏳ در حال اتصال...</div>
+  </div>
+</div>
+
+<!-- پنل اصلی -->
+<div id="mainPanel" style="display:none">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon-sm">🤖</div>
+      <div>
+        <div class="logo-text">ربات روبیکا</div>
+        <div class="logo-phone" id="loggedPhone"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div id="onlineBadge" style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:600;background:#2a1a1a;color:var(--red);border:1px solid #4a2a2a">
+        <div id="onlineDot" style="width:7px;height:7px;border-radius:50%;background:var(--red)"></div>
+        <span id="onlineText">آفلاین</span>
+      </div>
+      <div class="status-badge stopped" id="statusBadge">
+        <div class="status-dot"></div>
+        <span id="statusText">متوقف</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPage('dashboard',this)">📊 داشبورد</button>
+    <button class="tab" onclick="showPage('messages',this)">✏️ پیام</button>
+    <button class="tab" onclick="showPage('contacts',this)">👥 مخاطبین</button>
+    <button class="tab" onclick="showPage('manual',this)">📤 دستی</button>
+    <button class="tab" onclick="showPage('settings',this)">⚙️ تنظیمات</button>
+    <button class="tab" onclick="showPage('history',this)">📅 تاریخچه</button>
+  </div>
+
+  <div class="content">
+
+    <!-- داشبورد -->
+    <div class="page active" id="page-dashboard">
+      <div class="pcard">
+        <div class="card-title">📊 آمار امروز</div>
+        <div class="stats-grid">
+          <div class="stat-box green" onclick="filterLog('sent')" style="cursor:pointer">
+            <div class="stat-value" id="statSent">0</div>
+            <div class="stat-label">✅ ارسال شده</div>
+          </div>
+          <div class="stat-box blue" onclick="filterLog('total')" style="cursor:pointer">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">👥 کل مخاطبین</div>
+          </div>
+          <div class="stat-box yellow" onclick="filterLog('norubika')" style="cursor:pointer">
+            <div class="stat-value" id="statNoRubika">0</div>
+            <div class="stat-label">⚠️ روبیکا ندارن</div>
+          </div>
+          <div class="stat-box red" onclick="filterLog('failed')" style="cursor:pointer">
+            <div class="stat-value" id="statFailed">0</div>
+            <div class="stat-label">❌ خطا</div>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+        <div class="progress-text"><span id="progressText">۰ از ۰ نفر</span><span id="progressPct">۰٪</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="card-title">🎚️ سقف ارسال روزانه</div>
+        <div class="slider-wrap">
+          <input type="range" class="slider" id="limitSlider" min="1" max="300" value="100" oninput="updateSlider(parseInt(this.value))">
+        </div>
+        <div class="slider-val-wrap">
+          <button class="slider-btn" onclick="changeLimit(-1)">−</button>
+          <div class="slider-val g" id="sliderVal">100</div>
+          <button class="slider-btn" onclick="changeLimit(1)">+</button>
+        </div>
+        <div class="risk-wrap"><span class="risk-label g" id="riskLabel">✅ امن</span></div>
+        <div class="risk-hint"><span>🟢 ۱-۱۰۰ امن</span><span>🟡 ۱۰۱-۱۵۰ احتیاط</span><span>🔴 +۱۵۰ ریسک</span></div>
+        <button class="btn btn-accent" style="margin-top:12px" onclick="saveLimit()">💾 ذخیره سقف</button>
+      </div>
+
+      <div class="pcard">
+        <div class="card-title">🎮 کنترل ربات</div>
+        <button class="btn btn-green" id="btnStart" onclick="startBot()" style="margin-bottom:8px">▶️ شروع ارسال خودکار</button>
+        <button class="btn btn-red" id="btnStop" onclick="stopBot()" disabled style="margin-bottom:8px">⏹️ توقف</button>
+        <button class="btn btn-reset" onclick="resetProgress()">🔄 از اول شروع کن</button>
+      </div>
+
+      <div class="pcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="card-title" style="margin-bottom:0">📋 لاگ ارسال</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span style="font-size:11px;color:var(--text2)" id="logFilterLabel">همه</span>
+            <button onclick="filterLog('all')" style="background:var(--surface2);border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:4px 8px;font-size:11px;cursor:pointer;font-family:Vazirmatn,Tahoma,sans-serif">پاک</button>
+          </div>
+        </div>
+        <div class="log-box" id="logBox"><div class="log-entry i">منتظر شروع...</div></div>
+      </div>
+    </div>
+
+    <!-- پیام‌ها -->
+    <div class="page" id="page-messages">
+      <div class="pcard">
+        <div class="card-title">🖼️ بنر (عکس + متن)</div>
+        <div class="upload-zone" onclick="document.getElementById('bannerFile').click()">
+          <div style="font-size:30px">🖼️</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:6px">عکس بنر (اختیاری)</div>
+        </div>
+        <input type="file" id="bannerFile" accept="image/*" style="display:none" onchange="previewBanner(this)">
+        <img id="bannerPreview" class="banner-preview">
+        <button class="btn btn-danger btn-sm" id="removeBanner" style="display:none;margin-top:8px" onclick="removeBanner()">🗑️ حذف عکس</button>
+      </div>
+
+      <div class="pcard">
+        <div class="card-title">✏️ پیام‌های آماده</div>
+        <div id="msgList"></div>
+        <div class="divider"></div>
+        <button class="btn btn-accent btn-sm" onclick="toggleAddMsg()">➕ پیام جدید</button>
+      </div>
+
+      <div class="pcard" id="addMsgCard" style="display:none">
+        <div class="card-title">➕ پیام جدید</div>
+        <div class="form-group">
+          <label class="form-label">عنوان</label>
+          <input type="text" class="form-input" id="newMsgTitle" placeholder="مثلاً: پیام هفتگی">
+        </div>
+        <div class="form-group">
+          <label class="form-label">متن پیام</label>
+          <div class="fmt-bar">
+            <button class="fmt-btn" onclick="fmt('**','**')"><b>B</b></button>
+            <button class="fmt-btn" onclick="fmt('__','__')"><i>I</i></button>
+            <button class="fmt-btn" onclick="fmt('~~','~~')">S</button>
+            <button class="fmt-btn" onclick="fmt('`','`')">کد</button>
+          </div>
+          <textarea class="form-input" id="newMsgText" placeholder="متن پیام...&#10;https://example.com"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-accent btn-sm" onclick="saveNewMsg()">💾 ذخیره</button>
+          <button class="btn btn-sm btn-reset" onclick="toggleAddMsg()">انصراف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- مخاطبین -->
+    <div class="page" id="page-contacts">
+      <div class="pcard">
+        <div class="card-title">👥 مخاطبین</div>
+        <div class="tab-contacts">
+          <button class="tab-c active" id="tabRubika" onclick="switchContactTab('rubika')">📱 مخاطبین روبیکا</button>
+          <button class="tab-c" id="tabUpload" onclick="switchContactTab('upload')">📂 آپلود فایل</button>
+        </div>
+
+        <!-- تب روبیکا -->
+        <div id="tabRubikaContent">
+          <button class="btn btn-accent" style="margin-bottom:10px" onclick="syncContacts()">🔄 بروزرسانی از روبیکا</button>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:10px;text-align:center" id="syncStatus"></div>
+        <button class="btn btn-reset" style="margin-top:4px" onclick="downloadContacts()">💾 دانلود مخاطبین (CSV)</button>
+      </div>
+
+      <div class="pcard">
+        <div class="card-title">🔃 مرتب‌سازی</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="tab-c active" id="sort-online" onclick="sortContacts('online',this)">🟢 آنلاین اول</button>
+          <button class="tab-c" id="sort-name" onclick="sortContacts('name',this)">🔤 اسم</button>
+          <button class="tab-c" id="sort-date" onclick="sortContacts('date',this)">📅 تاریخ</button>
+        </div>
+      </div>
+      <div style="display:none">
+        </div>
+
+        <!-- تب آپلود -->
+        <div id="tabUploadContent" style="display:none">
+          <div class="upload-zone" onclick="document.getElementById('contactFile').click()">
+            <div style="font-size:30px">📋</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:6px">فایل VCF یا CSV</div>
+          </div>
+          <input type="file" id="contactFile" accept=".vcf,.csv" style="display:none" onchange="uploadContacts(this)">
+        <button class="btn btn-danger btn-sm" style="margin-top:10px" onclick="clearUploadedContacts()">🗑️ حذف مخاطبین آپلودی — برگشت به روبیکا</button>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="card-title">🚫 بلک‌لیست — تیک بزن پیام نگیره</div>
+        <input type="text" class="search-inp" id="contactSearch" placeholder="🔍 سرچ اسم یا شماره..." oninput="filterContacts()">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:8px">
+          <span>نمایش: <b id="showCount">0</b></span>
+          <span>بلک‌لیست: <b id="blockedCount" style="color:var(--red)">0</b></span>
+          <span>کل: <b id="totalCount">0</b></span>
+        </div>
+        <div class="contact-list" id="contactListEl"></div>
+        <button class="btn btn-accent" style="margin-top:12px" onclick="saveBlacklist()">💾 ذخیره بلک‌لیست</button>
+      </div>
+    </div>
+
+    <!-- ارسال دستی -->
+    <div class="page" id="page-manual">
+      <div class="pcard">
+        <div class="card-title">📤 ارسال دستی</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:10px">مخاطب انتخاب کن — از سقف روزانه کم میشه</div>
+        <input type="text" class="search-inp" id="manualSearch" placeholder="🔍 سرچ..." oninput="filterManual()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-size:11px;color:var(--text2)">
+            انتخاب: <b id="selectedCount" style="color:var(--accent)">0</b> —
+            ظرفیت: <b id="remainingToday" style="color:var(--green)">0</b>
+          </div>
+          <button onclick="clearManualSelection()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text2);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:Vazirmatn,Tahoma,sans-serif">🗑️ پاک کردن</button>
+        </div>
+        <div class="contact-list" id="manualListEl" style="max-height:280px"></div>
+        <button class="btn btn-accent" style="margin-top:12px" id="btnManualSend" onclick="sendManual()" disabled>📤 ارسال به انتخاب‌شده‌ها</button>
+      </div>
+    </div>
+
+    <!-- تنظیمات -->
+    <div class="page" id="page-settings">
+      <div class="pcard">
+        <div class="card-title">⏰ زمان‌بندی</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">ساعت</label><input type="number" class="form-input" id="sendHour" min="0" max="23" value="10"></div>
+          <div class="form-group"><label class="form-label">دقیقه</label><input type="number" class="form-input" id="sendMinute" min="0" max="59" value="0"></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="card-title">⚡ سرعت ارسال</div>
+        <div class="form-group">
+          <label class="form-label">فاصله بین هر پیام (ثانیه، پیشنهاد: ۱۰)</label>
+          <input type="number" class="form-input" id="delaySeconds" min="3" max="60" value="10">
+        </div>
+      </div>
+      <button class="btn btn-accent" onclick="saveSettings()">💾 ذخیره تنظیمات</button>
+      <div class="divider"></div>
+      <button class="btn btn-danger" onclick="fullLogout()">🚪 خروج کامل از برنامه</button>
+    </div>
+
+    <!-- تاریخچه -->
+    <div class="page" id="page-history">
+      <div class="pcard">
+        <div class="card-title">📅 تاریخچه ارسال</div>
+        <div id="histList"><div style="text-align:center;padding:30px;color:var(--text2)">هنوز تاریخچه‌ای نیست</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let allContacts=[],blacklist=new Set(),selectedManual=new Set(),messages=[],activeId=1,bannerB64=null,currentLimit=100;
+
+function showScreen(id){
+  ["scrLicense","scrRubika","mainPanel"].forEach(s=>{
+    const el=document.getElementById(s);
+    if(el) el.style.display="none";
+  });
+  const target=document.getElementById(id);
+  if(target) target.style.display=id==="mainPanel"?"block":"flex";
+}
+
+// ===== لایسنس =====
+async function skipLicense(){
+  checkRubikaSession();
+}
+
+function sortContacts(type, el){
+  document.querySelectorAll(".tab-c[id^='sort-']").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  let sorted=[...allContacts];
+  if(type==="online"){
+    sorted.sort((a,b)=>(b.last_online||0)-(a.last_online||0));
+  } else if(type==="name"){
+    sorted.sort((a,b)=>a.name.localeCompare(b.name,"fa"));
+  } else if(type==="date"){
+    sorted.sort((a,b)=>(b.last_online||0)-(a.last_online||0));
+  }
+  renderContacts(sorted);
+}
+
+// ===== چراغ آنلاین =====
+async function checkOnlineStatus(){
+  try{
+    const r=await fetch("/api/check_login");
+    const d=await r.json();
+    const badge=document.getElementById("onlineBadge");
+    const dot=document.getElementById("onlineDot");
+    const text=document.getElementById("onlineText");
+    if(d.logged_in){
+      badge.style.background="#1a2a1a";badge.style.color="var(--green)";badge.style.borderColor="#2a4a2a";
+      dot.style.background="var(--green)";dot.style.animation="pulse 1.5s infinite";
+      text.textContent="آنلاین";
+    } else {
+      badge.style.background="#2a1a1a";badge.style.color="var(--red)";badge.style.borderColor="#4a2a2a";
+      dot.style.background="var(--red)";dot.style.animation="none";
+      text.textContent="آفلاین";
+    }
+  }catch(e){}
+}
+
+// ===== حذف مخاطبین آپلودی =====
+async function clearUploadedContacts(){
+  if(!confirm("مخاطبین آپلودی حذف بشن؟\nفقط مخاطبین روبیکا میمونن"))return;
+  const r=await fetch("/api/clear_uploaded_contacts",{method:"POST"});
+  const d=await r.json();
+  if(d.ok){
+    showToast("✅ مخاطبین آپلودی حذف شدن","success");
+    await loadContacts();
+  } else showToast(d.msg||"خطا","error");
+}
+
+async function checkInit(){
+  try{
+    const r=await fetch("/api/check_active_license");
+    const d=await r.json();
+    if(d.active) checkRubikaSession();
+    else showScreen("scrLicense");
+  }catch(e){ showScreen("scrLicense"); }
+}
+
+async function submitLicense(){
+  const code=document.getElementById("licInput").value.trim().toUpperCase();
+  if(!code){showToast("کد لایسنس رو وارد کن","error");return;}
+  const r=await fetch("/api/check_license",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,phone:""})});
+  const d=await r.json();
+  if(d.ok){showToast("✅ لایسنس فعال شد","success");setTimeout(()=>checkRubikaSession(),1000);}
+  else showToast(d.msg,"error");
+}
+
+// ===== روبیکا =====
+async function checkRubikaSession(){
+  try{
+    const r=await fetch("/api/check_login");
+    const d=await r.json();
+    if(d.logged_in){
+      document.getElementById("loggedPhone").textContent=d.phone||"";
+      showScreen("mainPanel");
+      init();
+    } else showScreen("scrRubika");
+  }catch(e){ showScreen("scrRubika"); }
+}
+
+async function sendCode(){
+  const phone=document.getElementById("phoneInput").value.trim();
+  if(!phone){showToast("شماره رو وارد کن","error");return;}
+  showStep("stepLoading");
+  const r=await fetch("/api/send_code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone})});
+  const d=await r.json();
+  if(d.ok){showStep("stepCode");showToast("کد تأیید فرستاده شد","success");}
+  else{showStep("stepPhone");showToast(d.msg,"error");}
+}
+
+async function verifyCode(){
+  const code=document.getElementById("codeInput").value.trim();
+  if(!code){showToast("کد رو وارد کن","error");return;}
+  showStep("stepLoading");
+  const r=await fetch("/api/verify_code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});
+  const d=await r.json();
+  if(d.ok){
+    if(d.need_two_pass){showStep("stepTwoPass");}
+    else{document.getElementById("loggedPhone").textContent=d.phone||"";showScreen("mainPanel");init();}
+  } else{showStep("stepCode");showToast(d.msg,"error");}
+}
+
+async function verifyTwoPass(){
+  const pw=document.getElementById("twoPassInput").value;
+  showStep("stepLoading");
+  const r=await fetch("/api/verify_two_pass",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})});
+  const d=await r.json();
+  if(d.ok){document.getElementById("loggedPhone").textContent=d.phone||"";showScreen("mainPanel");init();}
+  else{showStep("stepTwoPass");showToast(d.msg,"error");}
+}
+
+async function skipRubika(){
+  showStep("stepLoading");
+  const r=await fetch("/api/check_login");
+  const d=await r.json();
+  if(d.logged_in){document.getElementById("loggedPhone").textContent=d.phone||"";showScreen("mainPanel");init();}
+  else{showStep("stepPhone");showToast("سشن پیدا نشد، شماره رو وارد کن","error");}
+}
+
+function backPhone(){showStep("stepPhone");}
+
+function showStep(id){
+  ["stepPhone","stepCode","stepTwoPass","stepLoading"].forEach(s=>{
+    const el=document.getElementById(s);
+    if(el) el.style.display="none";
+  });
+  const el=document.getElementById(id);
+  if(el) el.style.display="block";
+}
+
+async function fullLogout(){
+  if(!confirm("خروج کامل؟\nباید دوباره لایسنس و شماره بزنی"))return;
+  await fetch("/api/logout_all",{method:"POST"});
+  // پاک کردن همه فیلدها
+  ["licInput","phoneInput","codeInput","twoPassInput"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value="";
+  });
+  // برگشت به صفحه لایسنس
+  showScreen("scrLicense");
+  showToast("✅ از حساب خارج شدید");
+}
+
+// ===== init =====
+function init(){
+  refreshStatus();
+  loadMessages();
+  loadSettings();
+  loadContacts();
+  autoSyncOnce();
+  checkOnlineStatus();
+  setInterval(()=>{refreshStatus();refreshLog();},3000);
+  setInterval(()=>{checkOnlineStatus();},30000);
+}
+
+async function autoSyncOnce(){
+  try{
+    const r=await fetch("/api/contacts_all");
+    const contacts=await r.json();
+    if(contacts.length===0){
+      document.getElementById("syncStatus").textContent="در حال دریافت مخاطبین از روبیکا...";
+      syncContacts();
+    }
+  }catch(e){}
+}
+
+// ===== تب‌ها =====
+let allLogs=[];
+let currentFilter='all';
+
+async function filterLog(type){
+  currentFilter=type;
+  const labels={'all':'همه','sent':'ارسال شده','norubika':'روبیکا ندارن','failed':'خطا','total':'مخاطبین'};
+  document.getElementById("logFilterLabel").textContent=labels[type]||"همه";
+
+  if(type==='total'){
+    const tabs=document.querySelectorAll(".tab");
+    tabs.forEach(t=>{if(t.textContent.includes("مخاطبین"))showPage("contacts",t);});
+    return;
+  }
+
+  // اسکرول به لاگ
+  document.getElementById("logBox").scrollIntoView({behavior:"smooth",block:"center"});
+
+  // اگه لاگ خالیه اول از سرور بگیر
+  if(!allLogs.length){
+    try{
+      const r=await fetch("/api/log");
+      const d=await r.json();
+      allLogs=d.log||[];
+    }catch(e){}
+  }
+
+  const box=document.getElementById("logBox");
+  let filtered=allLogs;
+  if(type==='sent') filtered=allLogs.filter(l=>l.includes("✅"));
+  else if(type==='norubika') filtered=allLogs.filter(l=>l.includes("⚠️"));
+  else if(type==='failed') filtered=allLogs.filter(l=>l.includes("❌"));
+
+  if(!filtered.length){
+    box.innerHTML="<div class='log-entry i'>موردی پیدا نشد</div>";
+    return;
+  }
+
+  box.innerHTML=filtered.map(l=>{
+    let c="log-entry n";
+    if(l.includes("✅"))c="log-entry s";
+    else if(l.includes("❌"))c="log-entry e";
+    else if(l.includes("🚀")||l.includes("📥")||l.includes("📄")||l.includes("🔄"))c="log-entry i";
+    else if(l.includes("⚠️")||l.includes("⏸️")||l.includes("⛔"))c="log-entry w";
+    return "<div class='"+c+"'>"+l+"</div>";
+  }).join("");
+}
+
+function showPage(name,el){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("page-"+name).classList.add("active");
+  el.classList.add("active");
+  if(name==="history")loadHistory();
+  if(name==="manual")renderManual();
+}
+
+function switchContactTab(tab){
+  document.getElementById("tabRubikaContent").style.display=tab==="rubika"?"block":"none";
+  document.getElementById("tabUploadContent").style.display=tab==="upload"?"block":"none";
+  document.getElementById("tabRubika").className="tab-c"+(tab==="rubika"?" active":"");
+  document.getElementById("tabUpload").className="tab-c"+(tab==="upload"?" active":"");
+}
+
+// ===== وضعیت =====
+async function refreshStatus(){
+  try{
+    const r=await fetch("/api/status");const d=await r.json();
+    document.getElementById("statSent").textContent=d.stats.sent||0;
+    document.getElementById("statTotal").textContent=d.total;
+    document.getElementById("statNoRubika").textContent=d.stats.no_rubika||0;
+    document.getElementById("statFailed").textContent=d.stats.failed||0;
+    const pct=d.total>0?Math.round(d.index/d.total*100):0;
+    document.getElementById("progressBar").style.width=pct+"%";
+    document.getElementById("progressText").textContent=d.index+" از "+d.total+" نفر";
+    document.getElementById("progressPct").textContent=pct+"٪";
+    const badge=document.getElementById("statusBadge");
+    if(d.running){
+      badge.className="status-badge running";
+      document.getElementById("statusText").textContent="در حال ارسال";
+      document.getElementById("btnStart").disabled=true;
+      document.getElementById("btnStop").disabled=false;
+    } else{
+      badge.className="status-badge stopped";
+      document.getElementById("statusText").textContent=d.finished?"تموم شد":"متوقف";
+      document.getElementById("btnStart").disabled=false;
+      document.getElementById("btnStop").disabled=true;
+    }
+    const rem=(d.config.daily_limit||100)-(d.stats.sent||0)-(d.stats.manual_sent||0);
+    document.getElementById("remainingToday").textContent=Math.max(0,rem);
+    updateSlider(d.config.daily_limit||100);
+  }catch(e){}
+}
+
+async function refreshLog(){
+  try{
+    const r=await fetch("/api/log");const d=await r.json();
+    if(!d.log.length) return;
+    allLogs=d.log;
+    filterLog(currentFilter);
+  }catch(e){}
+}
+
+// ===== اسلایدر =====
+function updateSlider(val){
+  val=Math.min(300,Math.max(1,parseInt(val)));
+  currentLimit=val;
+  document.getElementById("limitSlider").value=val;
+  document.getElementById("sliderVal").textContent=val;
+  const sv=document.getElementById("sliderVal"),rl=document.getElementById("riskLabel"),sl=document.getElementById("limitSlider");
+  if(val<=100){
+    sv.className="slider-val g";rl.className="risk-label g";rl.textContent="✅ امن";
+    sl.style.background="linear-gradient(90deg,var(--green) "+Math.round(val/3)+"%,var(--border) "+Math.round(val/3)+"%)";
+  } else if(val<=150){
+    sv.className="slider-val y";rl.className="risk-label y";rl.textContent="⚠️ با احتیاط";
+    sl.style.background="linear-gradient(90deg,var(--yellow) "+Math.round(val/3)+"%,var(--border) "+Math.round(val/3)+"%)";
+  } else{
+    sv.className="slider-val r";rl.className="risk-label r";rl.textContent="🔴 ریسک بن شدن";
+    sl.style.background="linear-gradient(90deg,var(--red) "+Math.round(val/3)+"%,var(--border) "+Math.round(val/3)+"%)";
+  }
+}
+
+function changeLimit(delta){
+  updateSlider(currentLimit+delta);
+}
+
+async function saveLimit(){
+  const c=await(await fetch("/api/config")).json();
+  c.daily_limit=currentLimit;
+  await fetch("/api/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c)});
+  showToast("✅ سقف "+currentLimit+" تا ذخیره شد","success");
+}
+
+// ===== ربات =====
+async function startBot(){
+  const r=await fetch("/api/start",{method:"POST"});
+  const d=await r.json();
+  showToast(d.msg,d.ok?"success":"error");
+}
+async function stopBot(){
+  const r=await fetch("/api/stop",{method:"POST"});
+  showToast("ربات متوقف شد","success");
+}
+async function resetProgress(){
+  if(!confirm("از اول شروع کنه؟"))return;
+  await fetch("/api/reset",{method:"POST"});
+  showToast("✅ از اول شروع میکنه","success");
+}
+
+// ===== پیام‌ها =====
+async function loadMessages(){
+  try{
+    const r1=await fetch("/api/messages");messages=await r1.json();
+    const r2=await fetch("/api/active_message");const a=await r2.json();activeId=a.id;
+    renderMsgs();
+    const rb=await fetch("/api/banner");const db=await rb.json();
+    if(db.banner){
+      bannerB64=db.banner;
+      document.getElementById("bannerPreview").src=db.banner;
+      document.getElementById("bannerPreview").style.display="block";
+      document.getElementById("removeBanner").style.display="inline-flex";
+    }
+  }catch(e){}
+}
+
+function renderMsgs(){
+  const el=document.getElementById("msgList");
+  if(!messages.length){el.innerHTML="<div style='color:var(--text2);text-align:center;padding:14px'>پیامی نیست</div>";return;}
+  el.innerHTML=messages.map(m=>`
+    <div class="msg-item ${m.id===activeId?"active":""}" onclick="setActiveMsg(${m.id})">
+      <div class="msg-head">
+        <span class="msg-title">${m.title}</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${m.id===activeId?"<span class='badge-on'>فعال</span>":""}
+          <button onclick="delMsg(event,${m.id})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px">🗑️</button>
+        </div>
+      </div>
+      <div class="msg-prev">${m.text}</div>
+    </div>`).join("");
+}
+
+async function setActiveMsg(id){
+  activeId=id;
+  await fetch("/api/active_message",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});
+  renderMsgs();showToast("پیام فعال شد","success");
+}
+
+async function delMsg(e,id){
+  e.stopPropagation();
+  messages=messages.filter(m=>m.id!==id);
+  await fetch("/api/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(messages)});
+  renderMsgs();
+}
+
+function toggleAddMsg(){
+  const c=document.getElementById("addMsgCard");
+  c.style.display=c.style.display==="none"?"block":"none";
+}
+
+async function saveNewMsg(){
+  const t=document.getElementById("newMsgTitle").value.trim();
+  const tx=document.getElementById("newMsgText").value.trim();
+  if(!t||!tx){showToast("عنوان و متن رو پر کن","error");return;}
+  messages.push({id:Date.now(),title:t,text:tx});
+  await fetch("/api/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(messages)});
+  document.getElementById("newMsgTitle").value="";
+  document.getElementById("newMsgText").value="";
+  toggleAddMsg();renderMsgs();showToast("✅ پیام ذخیره شد","success");
+}
+
+function fmt(b,a){
+  const ta=document.getElementById("newMsgText");
+  const s=ta.selectionStart,e=ta.selectionEnd,sel=ta.value.substring(s,e);
+  ta.value=ta.value.substring(0,s)+b+sel+a+ta.value.substring(e);ta.focus();
+}
+
+function previewBanner(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async(e)=>{
+    bannerB64=e.target.result;
+    document.getElementById("bannerPreview").src=bannerB64;
+    document.getElementById("bannerPreview").style.display="block";
+    document.getElementById("removeBanner").style.display="inline-flex";
+    await fetch("/api/banner",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({banner:bannerB64})});
+    showToast("✅ بنر ذخیره شد","success");
+  };
+  reader.readAsDataURL(file);
+}
+
+async function removeBanner(){
+  bannerB64=null;
+  document.getElementById("bannerPreview").style.display="none";
+  document.getElementById("removeBanner").style.display="none";
+  await fetch("/api/banner",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({banner:null})});
+  showToast("عکس حذف شد");
+}
+
+// ===== مخاطبین =====
+async function loadContacts(){
+  try{
+    const r=await fetch("/api/contacts_all");allContacts=await r.json();
+    const rb=await fetch("/api/blacklist");const bl=await rb.json();blacklist=new Set(bl);
+    renderContacts(allContacts);
+    document.getElementById("totalCount").textContent=allContacts.length;
+  }catch(e){}
+}
+
+function renderContacts(list){
+  const el=document.getElementById("contactListEl");
+  if(!list.length){el.innerHTML="<div style='color:var(--text2);text-align:center;padding:20px'>مخاطبی نیست</div>";return;}
+  el.innerHTML=list.map(c=>`
+    <div class="ci ${blacklist.has(c.phone)?"blocked":""}" onclick="toggleBL('${c.phone}')" id="cp-${c.phone.replace(/[^0-9]/g,'_')}">
+      <div class="cchk"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div><div class="cn">${c.name}</div><div class="cp">${c.phone}</div></div>
+    </div>`).join("");
+  document.getElementById("showCount").textContent=list.length;
+  document.getElementById("blockedCount").textContent=blacklist.size;
+}
+
+function toggleBL(phone){
+  if(blacklist.has(phone))blacklist.delete(phone);else blacklist.add(phone);
+  document.getElementById("cp-"+phone.replace(/[^0-9]/g,"_"))?.classList.toggle("blocked");
+  document.getElementById("blockedCount").textContent=blacklist.size;
+}
+
+function filterContacts(){
+  const q=document.getElementById("contactSearch").value.trim();
+  renderContacts(q?allContacts.filter(c=>c.name.includes(q)||c.phone.includes(q)):allContacts);
+}
+
+async function saveBlacklist(){
+  await fetch("/api/blacklist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phones:Array.from(blacklist)})});
+  showToast("✅ بلک‌لیست ذخیره شد","success");
+}
+
+async function syncContacts(){
+  document.getElementById("syncStatus").textContent="⏳ در حال دریافت از روبیکا...";
+  showToast("🔄 در حال دریافت مخاطبین...");
+  const r=await fetch("/api/sync_contacts",{method:"POST"});
+  const d=await r.json();
+  showToast(d.msg,"success");
+  setTimeout(async()=>{
+    await loadContacts();
+    document.getElementById("syncStatus").textContent="✅ مخاطبین بروز شدن — "+allContacts.length+" نفر";
+  },5000);
+}
+
+function downloadContacts(){
+  if(!allContacts.length){showToast("ابتدا مخاطبین را دریافت کن","error");return;}
+  let csv="phone,name\n";
+  allContacts.forEach(c=>{csv+=c.phone+","+c.name+"\n";});
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="contacts.csv";a.click();
+  URL.revokeObjectURL(url);
+  showToast("✅ فایل دانلود شد","success");
+}
+
+async function uploadContacts(input){
+  const file=input.files[0];if(!file)return;
+  const fd=new FormData();fd.append("file",file);
+  showToast("در حال آپلود...");
+  const r=await fetch("/api/contacts",{method:"POST",body:fd});
+  const d=await r.json();
+  if(d.ok){showToast("✅ "+d.count+" مخاطب بارگذاری شد","success");loadContacts();}
+  else showToast(d.msg,"error");
+}
+
+// ===== ارسال دستی =====
+function renderManual(filter=""){
+  const el=document.getElementById("manualListEl");
+  const list=filter?allContacts.filter(c=>c.name.includes(filter)||c.phone.includes(filter)):allContacts;
+  if(!list.length){el.innerHTML="<div style='color:var(--text2);text-align:center;padding:20px'>مخاطبی نیست</div>";return;}
+  el.innerHTML=list.map(c=>`
+    <div class="ci ${selectedManual.has(c.phone)?"selected":""}" onclick="toggleManual('${c.phone}')" id="mp-${c.phone.replace(/[^0-9]/g,'_')}">
+      <div class="cchk"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div><div class="cn">${c.name}</div><div class="cp">${c.phone}</div></div>
+    </div>`).join("");
+  document.getElementById("selectedCount").textContent=selectedManual.size;
+  document.getElementById("btnManualSend").disabled=selectedManual.size===0;
+}
+
+function toggleManual(phone){
+  if(selectedManual.has(phone))selectedManual.delete(phone);else selectedManual.add(phone);
+  document.getElementById("mp-"+phone.replace(/[^0-9]/g,"_"))?.classList.toggle("selected");
+  document.getElementById("selectedCount").textContent=selectedManual.size;
+  document.getElementById("btnManualSend").disabled=selectedManual.size===0;
+}
+
+function filterManual(){renderManual(document.getElementById("manualSearch").value.trim());}
+
+function clearManualSelection(){
+  selectedManual.clear();
+  document.getElementById("manualSearch").value="";
+  renderManual();
+  showToast("✅ انتخاب‌ها پاک شد");
+}
+
+async function sendManual(){
+  if(!selectedManual.size)return;
+  showToast("⏳ در حال ارسال...");
+  const r=await fetch("/api/send_manual",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phones:Array.from(selectedManual)})});
+  const d=await r.json();
+  showToast(d.msg,d.ok?"success":"error");
+  if(d.ok){selectedManual.clear();renderManual();}
+}
+
+// ===== تنظیمات =====
+async function loadSettings(){
+  try{
+    const r=await fetch("/api/config");const c=await r.json();
+    document.getElementById("sendHour").value=c.send_hour||10;
+    document.getElementById("sendMinute").value=c.send_minute||0;
+    document.getElementById("delaySeconds").value=c.delay_seconds||10;
+    updateSlider(c.daily_limit||100);
+  }catch(e){}
+}
+
+async function saveSettings(){
+  const c=await(await fetch("/api/config")).json();
+  c.send_hour=parseInt(document.getElementById("sendHour").value);
+  c.send_minute=parseInt(document.getElementById("sendMinute").value);
+  c.delay_seconds=parseInt(document.getElementById("delaySeconds").value);
+  await fetch("/api/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c)});
+  showToast("✅ تنظیمات ذخیره شد","success");
+}
+
+// ===== تاریخچه =====
+async function loadHistory(){
+  try{
+    const r=await fetch("/api/history");const h=await r.json();
+    const el=document.getElementById("histList");
+    if(!h.length){el.innerHTML="<div style='text-align:center;padding:30px;color:var(--text2)'>هنوز تاریخچه‌ای نیست</div>";return;}
+    el.innerHTML=h.map(i=>`
+      <div class="hist-item">
+        <div><div class="hist-date">${i.date} — ${i.time}</div><div class="hist-det">${i.index||0}/${i.total} پردازش</div></div>
+        <div style="text-align:left"><div class="hist-sent">${i.sent} ✅</div><div class="hist-det">❌${i.failed} ⚠️${i.no_rubika}</div></div>
+      </div>`).join("");
+  }catch(e){}
+}
+
+// ===== توست =====
+function showToast(msg,type=""){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.className="toast show"+(type?" "+type:"");
+  setTimeout(()=>t.className="toast",2500);
+}
+
+// ===== شروع =====
+checkInit();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script>
+</body>
+</html>

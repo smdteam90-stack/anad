@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RubikaWebWrapper" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">#4f8ef7</item>
+        <item name="colorPrimaryVariant">#3b76d6</item>
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="android:windowBackground">#080b14</item>
+    </style>
+</resources>
